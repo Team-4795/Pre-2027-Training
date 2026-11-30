@@ -18,10 +18,9 @@ public class Shooter implements Mechanism {
     public Shooter() {}
 
     public Command setVoltage(double volts) {
-        /* 1a. Finish this command!
-        Write a command to set the voltage of the simulated shooter.
-         */
-        return null;
+        return Command.runOnce(
+            () -> voltage = volts
+        ).withName("Set Voltage");
     }
 
     public void periodic() {
