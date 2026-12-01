@@ -11,6 +11,7 @@ import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
 
 import first.robot.mechanisms.ExampleTurret;
+import first.robot.mechanisms.Shooter;
 import first.robot.mechanisms.drive.Drive;
 import first.robot.mechanisms.drive.GyroIO;
 import first.robot.mechanisms.drive.ModuleIOSim;
@@ -22,6 +23,7 @@ public class Robot extends LoggedOpModeRobot {
 
   // Mechanisms
   public final ExampleTurret turret;
+  public final Shooter shooter;
   public final Drive drive;
 
   // Robot instance
@@ -37,6 +39,7 @@ public class Robot extends LoggedOpModeRobot {
 
     // Initialize simulated mechanisms
     turret = new ExampleTurret();
+    shooter = new Shooter();
 
     // dw about this one too much
     drive = Drive.initialize(new GyroIO() {}, new ModuleIOSim(), new ModuleIOSim(), new ModuleIOSim(), new ModuleIOSim());

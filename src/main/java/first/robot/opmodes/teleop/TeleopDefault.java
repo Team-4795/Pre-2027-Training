@@ -18,9 +18,9 @@ public class TeleopDefault implements OpMode {
 
     // Triggers
     Trigger exampleTrigger;
-
     Trigger turretDown;
     Trigger turretUp;
+    Trigger shooterStart;
 
     /* 1e. Trigger bindings
     Create a new Trigger for your shooter's setVoltage method.
@@ -34,9 +34,9 @@ public class TeleopDefault implements OpMode {
     private void configureBindings() {
         // Bind triggers to controller input
         exampleTrigger = driverController.y();
-
         turretDown = driverController.dpadLeft();
         turretUp = driverController.dpadRight();
+        shooterStart = operatorController.rightTrigger();
     }
 
     // Default commands and commands bound to triggers can go in here
@@ -54,6 +54,7 @@ public class TeleopDefault implements OpMode {
 
         turretDown.whileTrue(robot.turret.decrementGoal());
         turretUp.whileTrue(robot.turret.incrementGoal());
+        shooterStart.whileTrue(robot.shooter.setVoltage(0.5));
     }
 
     // Constructor, stuff that needs to run when the opmode is selected goes in here
