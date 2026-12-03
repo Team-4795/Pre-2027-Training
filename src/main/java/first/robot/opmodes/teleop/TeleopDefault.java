@@ -59,7 +59,7 @@ public class TeleopDefault implements OpMode {
         turretDown.whileTrue(robot.turret.decrementGoal());
         turretUp.whileTrue(robot.turret.incrementGoal());
         
-        aTrigger.onTrue(robot.shooter.setVoltage(6));
+        aTrigger.whileTrue(robot.shooter.setVoltage(6));
     }
 
     // Constructor, stuff that needs to run when the opmode is selected goes in here
