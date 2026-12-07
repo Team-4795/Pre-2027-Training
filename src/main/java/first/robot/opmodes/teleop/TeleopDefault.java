@@ -4,7 +4,7 @@ import org.wpilib.command3.Trigger;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
-
+import first.robot.mechanisms.Shooter;
 import first.robot.Robot;
 import first.robot.commands.ExampleCommand;
 
@@ -14,12 +14,12 @@ public class TeleopDefault implements OpMode {
 
     // Controllers
     private final CommandXboxController driverController;
+    @SuppressWarnings("unused")
     private final CommandXboxController operatorController;
 
     // Triggers
     Trigger exampleTrigger;
-
-    Trigger turretDown;
+     Trigger shooterTrigger;
     Trigger turretUp;
 
     /* 1e. Trigger bindings
@@ -34,7 +34,7 @@ public class TeleopDefault implements OpMode {
     private void configureBindings() {
         // Bind triggers to controller input
         exampleTrigger = driverController.y();
-
+        shooterTrigger = operatorController.a();
         turretDown = driverController.dpadLeft();
         turretUp = driverController.dpadRight();
     }
@@ -54,6 +54,7 @@ public class TeleopDefault implements OpMode {
 
         turretDown.whileTrue(robot.turret.decrementGoal());
         turretUp.whileTrue(robot.turret.incrementGoal());
+        shooterTrigger.whileTrue(robot.shooter.setVoltage(12));
     }
 
     // Constructor, stuff that needs to run when the opmode is selected goes in here

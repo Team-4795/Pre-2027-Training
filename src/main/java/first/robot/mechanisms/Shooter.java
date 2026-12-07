@@ -1,7 +1,7 @@
 package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.derive;
-
+import first.robot.mechanisms.Shooter;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.math.system.DCMotor;
@@ -10,8 +10,11 @@ import org.wpilib.math.util.Units;
 import org.wpilib.simulation.FlywheelSim;
 import org.littletonrobotics.junction.Logger;
 
+@SuppressWarnings("unused")
 public class Shooter implements Mechanism {
+    @SuppressWarnings("unused")
     private double voltage; 
+    @SuppressWarnings("unused")
     private double velocity;
 
     private FlywheelSim shooterSim = 
@@ -20,8 +23,10 @@ public class Shooter implements Mechanism {
             DCMotor.getKrakenX60(2));
 
     public Shooter() {}
-    public Command setVoltage(FlywheelSim shooterSim2) {
-       setVoltage(shooterSim2); setVoltage(shooterSim);
+     public Command setVoltage(double volts) {
+         return run(coroutine -> {
+            shooterSim.setInputVoltage(volts);
+        }).named("Shooter/setVoltage");
        
  
     
@@ -30,9 +35,10 @@ public class Shooter implements Mechanism {
         /* 1a. Finish this command!
         Write a command to set the voltage of the simulated shooter.
          */
-        return null;
+       
     }
 
+    @SuppressWarnings("unused")
     private void run(Command setVoltage) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'run'");
