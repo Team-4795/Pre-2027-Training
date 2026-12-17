@@ -18,6 +18,7 @@ public class TeleopDefault implements OpMode {
 
     // Triggers
     Trigger exampleTrigger;
+
     Trigger turretDown;
     Trigger turretUp;
     Trigger shooterStart;
