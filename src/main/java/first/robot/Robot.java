@@ -53,11 +53,11 @@ public class Robot extends LoggedOpModeRobot {
     // Call mechanisms' perodic methods every loop
     turret.periodic();
     drive.periodic();
-
+    shooter.periodic();
+    
     /* 1d. Call the Shooter periodic method
     Call your shooter's periodic() method so that sim and logging update.
      */
-
     // Run commands and stuff
     Scheduler.getDefault().run();
   }
