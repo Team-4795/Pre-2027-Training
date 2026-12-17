@@ -12,11 +12,19 @@ import org.wpilib.command3.Mechanism;
 import first.robot.Robot;
 import first.robot.mechanisms.ExampleTurret;
 
-public class ExampleCommand implements Command {
+public class TurnThenShoot implements Command {
     /* Note: don't write separate classes for commands unless it makes sense.
      Regular coroutine logic can handle most cases.
      Only write classes for the really complicated/weird commands.
      */
+
+     private final Turret turret = Robot.getInstance().turret; 
+     private final Shooter shooter = Robot.getInstance().shooter; 
+     private final double goal; 
+
+     public TurnThenShoot(double goal){
+        this.goal = goal; 
+     }
 
     // this is how you could access mechanisms
     private ExampleTurret turret = Robot.getInstance().turret;
