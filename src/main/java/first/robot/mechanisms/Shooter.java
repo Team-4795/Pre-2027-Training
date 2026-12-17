@@ -19,12 +19,23 @@ public class Shooter implements Mechanism {
 
     public Command setVoltage(double volts) {
         return Command.runOnce(
-            () -> voltage = volts
+            () -> {
+                voltage = volts;
+                shooterSim.setInputVoltage(volts); 
+
+            }
         ).withName("Set Voltage");
     }
 
     public void periodic() {
         shooterSim.update(0.02);
+
+        shooterSim.setInputVoltage(voltage); 
+        shooterSim.update(0.02);
+        velocity = shooterSim.getAngularVelocityRadPerSec(); 
+
+        Logger.recordOutput("ShooterVoltage", voltage); 
+        Logger.recordOutput("ShooterVelocity", velocity); 
 
         /* 1b. Logging
         Update the shooter's velocity and voltage,

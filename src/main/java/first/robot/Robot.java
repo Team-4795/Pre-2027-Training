@@ -25,9 +25,9 @@ public class Robot extends LoggedOpModeRobot {
   public final Drive drive;
 
   // Robot instance
-  private static Robot instance;
+  public static Robot instance;
 
-  /* 1c. Create the Shooter object
+  private final Shooter shooter = new Shooter(); 
   Declare your shooter object, then create a new Shooter object in the constructor.
    */
 
@@ -50,6 +50,7 @@ public class Robot extends LoggedOpModeRobot {
     // Call mechanisms' perodic methods every loop
     turret.periodic();
     drive.periodic();
+    shooter.periodic(); 
 
     /* 1d. Call the Shooter periodic method
     Call your shooter's periodic() method so that sim and logging update.
